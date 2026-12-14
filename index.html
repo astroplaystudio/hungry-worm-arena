@@ -304,6 +304,44 @@ h1 .y{color:#ffe45e}h2{margin:4px 0 8px;font-size:28px;text-shadow:0 3px 0 rgba(
 .tgl{min-width:76px;padding:8px 10px;border:0;border-radius:99px;font-weight:900;font-family:inherit;cursor:pointer;background:#37e05a;color:#063d00}
 .tgl.off{background:rgba(255,255,255,.22);color:#fff}
 @media(max-height:500px){.pausecard{padding:5px 13px}.pausecard h2{font-size:18px}.pausesub{margin-bottom:3px;font-size:10.5px}.pstack{gap:3px}.pbtn2{padding:3px 12px;font-size:13.5px;border-radius:11px}.pbtn2 .pic{width:24px;height:24px;font-size:14px;border-radius:7px}.setline{padding:5px 11px}}
+
+/* v2.4.1 compact professional start menu */
+.overlay.menuoverlay{background:rgba(3,20,55,.16)}
+.menucard{position:relative;width:min(660px,62vw);max-width:62vw;padding:10px 18px 12px;border-radius:24px;background:linear-gradient(180deg,rgba(13,64,138,.92),rgba(6,36,88,.94));border:3px solid rgba(255,228,94,.7);backdrop-filter:blur(3px);overflow:hidden}
+.menucard h1{font-size:31px}
+.menucard .sub{font-size:12.5px;margin:1px 0 3px}
+.menustats{font-size:14px;font-weight:900}
+.menucard #lvlbar{height:7px;margin:3px auto 0;max-width:300px}
+.menucard #prev{height:52px!important;width:auto}
+.menucard .modes{margin:4px 0 0;gap:6px;flex-wrap:nowrap}
+.menucard .mode{min-width:0;padding:5px 4px;font-size:13px;border-radius:12px}
+.menucard .mode .ic{font-size:16px;display:inline}
+.menucard .mode small{display:inline;margin-left:4px;font-size:10.5px}
+.menucard .bigbtn{margin:7px auto 2px;padding:10px;font-size:23px}
+.menucard .menugrid{grid-template-columns:repeat(4,1fr);gap:6px;margin-top:7px}
+.menucard .menugrid .sbtn{padding:6px 2px;font-size:12px;border-radius:13px}
+.menucard .menugrid .sbtn .ic{font-size:18px}
+.menucard .adrow{margin-top:7px;flex-wrap:nowrap}
+.menucard .adchip{padding:6px 8px;font-size:11px;white-space:nowrap}
+.gearbtn{position:absolute;top:9px;right:10px;width:38px;height:38px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:rgba(4,32,74,.75);color:#fff;font-size:19px;cursor:pointer;z-index:2}
+.gearbtn:active{transform:scale(.92)}
+@media(max-height:500px){
+ .menucard{width:min(640px,66vw);max-width:66vw;padding:6px 14px 8px}
+ .menucard h1{font-size:23px}.menucard .sub{display:none}.menustats{font-size:12px}
+ .menucard #prev{height:36px!important}.menucard #lvlbar{display:none}
+ .menucard .mode{padding:3px 3px;font-size:11.5px}.menucard .mode small{display:none}
+ .menucard .bigbtn{margin:5px auto 1px;padding:7px;font-size:19px}
+ .menucard .menugrid{margin-top:5px;gap:5px}
+ .menucard .menugrid .sbtn{padding:4px 2px;font-size:11px}.menucard .menugrid .sbtn .ic{font-size:15px}
+ .menucard .adrow{margin-top:5px}.menucard .adchip{padding:5px 7px;font-size:10px}
+ .gearbtn{width:32px;height:32px;font-size:16px;top:6px;right:7px}
+}
+@media(max-width:700px){
+ .menucard{width:94vw;max-width:94vw;padding:12px 13px}
+ .menucard h1{font-size:22px;padding:0 34px}.menucard #prev{height:64px!important}
+ .menucard .mode small{display:block;margin-left:0}
+ .menucard .adrow{flex-wrap:wrap}.menucard .adchip{font-size:11px}
+}
 </style></head><body>
 <canvas id="game"></canvas>
 <div class="hud" id="board"><b>🏆 Top players</b> <span id="arenaCount">🐍 In arena: 55</span><div id="boardRows"></div></div>
@@ -409,11 +447,11 @@ function skinPower(sk){const base=sk.rarity==="Legendary"?62:sk.rarity==="Rare"?
 let trySkin=null;
 const FACES=[{id:"cute",name:"😀 Cute",cost:0},{id:"angry",name:"😠 Angry",cost:200},{id:"cool",name:"😎 Cool",cost:400},{id:"crazy",name:"🤪 Crazy",cost:600},{id:"sleepy",name:"😴 Sleepy",cost:300},{id:"king",name:"👑 King",cost:1000},{id:"devil",name:"😈 Devil",cost:1500},{id:"robot",name:"🤖 Robot",cost:1200}];
 const SKILLDEFS=[
-{id:"magnet",name:"🧲 Magnet Radius",desc:"+35% food pull / level"},
+{id:"magnet",name:"🧲 Magnet Radius",desc:"Bigger food pull range / level"},
 {id:"duration",name:"⏳ Potion Time",desc:"+25% potion duration / level"},
 {id:"speed",name:"💨 Speed",desc:"+6% move speed / level"},
 {id:"turn",name:"🌀 Maneuverability",desc:"+12% steering / level"},
-{id:"score",name:"⭐ Score Bonus",desc:"+15% growth & coins / level"},
+{id:"score",name:"⭐ Food Growth",desc:"+30% food growth / level"},
 {id:"vision",name:"👁️ Vision",desc:"+10% zoom-out / level"},
 {id:"start",name:"🐛 Starting Size",desc:"+45 starting weight / level"},
 {id:"boost",name:"🚀 Boost Efficiency",desc:"-15% boost cost / level"}];
@@ -535,7 +573,7 @@ function resetArena(withPlayer){
  const scarySkins=SKINS.filter(x=>x.scary).map(x=>x.id);
  for(let i=0;i<BOT_COUNT;i++){let nm=choice(NAMES);if(used.has(nm))nm=nm+" "+Math.floor(rand(2,99));used.add(nm);
   // ALL snakes spawn SMALL and grow gradually by eating (like Worms Zone)
-  const m=i===0?rand(650,900):i<6?rand(300,520):rand(110,340);
+  const m=i===0?rand(1000,1500):i<4?rand(600,1000):i<14?rand(320,620):rand(110,380);
   let bx=0,by=0,bd=-1;
   for(let t=0;t<18;t++){const a=rand(0,TAU),d=rand(500,WORLD*.9),x=Math.cos(a)*d,y=Math.sin(a)*d;let md=1e12;
    for(const w of worms){const dd=(w.pts[0].x-x)**2+(w.pts[0].y-y)**2;if(dd<md)md=dd}
@@ -560,7 +598,7 @@ function addCoins(n,x,y){if(mode==="play"&&seasonOf().bonus==="coins")n*=1.25;n=
 function updateCoins(){$("coins").textContent="🪙 "+S.coins.toLocaleString();$("magnetN").textContent=S.magnet;$("shieldN").textContent=S.shield}
 // ---------- worm logic ----------
 function wormSpeed(w){
- let s=178-radiusOf(w.mass)*.55;
+ let s=178-radiusOf(w.mass)*.55;if(!w.isPlayer)s*=1.07;
  if(w.isPlayer)s*=1+S.skills.speed*.06+(skinBonus("speed")?.08:0);
  if(w.fx.speed>0)s*=1.35;
  if(w.boost)s*=1.75;
@@ -576,7 +614,7 @@ function moveWorm(w,dt){
  const d=angDiff(w.target,w.angle),tr=turnRate(w)*dt;
  w.angle+=clamp(d,-tr,tr);
  if(w.boost&&w.mass>60){
-  const cost=(w.isPlayer?(14+w.mass*.012)*(1-S.skills.boost*.15):14+w.mass*.012)*dt;
+  const cost=(w.isPlayer?(26+w.mass*.03)*(1-S.skills.boost*.15):10+w.mass*.008)*dt;
   w.mass=Math.max(60,w.mass-cost);
   if(Math.random()<.5){const tail=w.pts[w.pts.length-1];spawnFood(tail.x+rand(-8,8),tail.y+rand(-8,8));if(w.isPlayer)parts.push({x:tail.x,y:tail.y,vx:rand(-40,40),vy:rand(-40,40),t:0,life:.5,col:"#ffb300",r:rand(3,7)})}
  }else if(w.boost)w.boost=false;
@@ -622,6 +660,8 @@ function aiThink(w,dt){
  if(dc>WORLD*.84){w.target=Math.atan2(-h.y,-h.x)+rand(-.4,.4);w.tactic="edge";return}
  // --- choose prey for hunters/coilers/ambushers ---
  const big=w.mass>1800;
+ if(big&&markers.length){let bm=null,bd2=1e12;for(const m of markers){const d=(m.x-h.x)**2+(m.y-h.y)**2;if(d<bd2){bd2=d;bm=m}}
+  if(bm&&bd2<1300*1300&&Math.random()<.55){w.target=Math.atan2(bm.y-h.y,bm.x-h.x);w.boost=bd2>420*420&&w.mass>700;w.tactic="feast";return}}
  if(big&&w.pers!=="greedy"&&w.pers!=="coward"){
   if(!w.prey||!w.prey.alive||w.prey.mass>w.mass*.7||Math.hypot(w.prey.pts[0].x-h.x,w.prey.pts[0].y-h.y)>1900){
    let best=null,bs=1e12;
@@ -667,15 +707,15 @@ function aiThink(w,dt){
  }
  // --- greedy / small: food clusters, but avoid giant territory ---
  let best=null,bd=1e12;
- for(let i=0;i<52;i++){const f=foods[Math.floor(Math.random()*foods.length)];if(!f)break;
+ for(let i=0;i<84;i++){const f=foods[Math.floor(Math.random()*foods.length)];if(!f)break;
   let d=(f.x-h.x)**2+(f.y-h.y)**2-f.v*1100;
   if(small){for(const o of worms){if(o!==w&&o.alive&&o.mass>w.mass*3&&Math.abs(o.pts[0].x-f.x)<520&&Math.abs(o.pts[0].y-f.y)<520){d+=700000;break}}}
   if(d<bd){bd=d;best=f}}
  const chest=powers.find(p=>p.kind==="chest"&&Math.hypot(p.x-h.x,p.y-h.y)<760);
  if(chest&&Math.random()<.55)best=chest;
  // death-trail feast attracts everyone (bait!)
- if(markers.length&&Math.random()<(big?.75:.4)){
-  const m=choice(markers);if(Math.hypot(m.x-h.x,m.y-h.y)<950)best=m;
+ if(markers.length&&Math.random()<(big?.92:.6)){
+  const m=choice(markers);if(Math.hypot(m.x-h.x,m.y-h.y)<1600)best=m;
  }
  if(best){w.target=Math.atan2(best.y-h.y,best.x-h.x)+rand(-.12,.12);w.tactic="eat"}
  else{w.target=w.angle+rand(-1,1);w.tactic="wander"}
@@ -688,7 +728,7 @@ function killWorm(w,killer){
  // THICK glowing feast wave along the whole body (orb size ~ body thickness)
  const wr=radiusOf(w.mass),stride=Math.max(1,Math.ceil(w.pts.length/150));
  const feastCount=Math.ceil(w.pts.length/stride);
- const orbVal=Math.max(16,w.mass*.55/feastCount);
+ const orbVal=Math.max(14,w.mass*.42/feastCount);
  const orbSize=clamp(wr*1.55,36,92);
  for(let i=0;i<w.pts.length;i+=stride){const p=w.pts[i];
   spawnFeast(p.x+rand(-wr*.35,wr*.35),p.y+rand(-wr*.35,wr*.35),orbSize*rand(.85,1.15),orbVal);
@@ -712,7 +752,7 @@ function killWorm(w,killer){
     let md=player&&player.alive?(player.pts[0].x-x)**2+(player.pts[0].y-y)**2:1e12;
     for(const o of worms){if(o.alive&&o.mass>2500){const dd=(o.pts[0].x-x)**2+(o.pts[0].y-y)**2;if(dd<md)md=dd}}
     if(md>bd){bd=md;bx=x;by=y}}
-   worms[i]=makeWorm(bx,by,rand(110,340),choice(SKINS).id,w.name,false);worms[i].fx.shield=2.5;
+   worms[i]=makeWorm(bx,by,Math.random()<.14?rand(420,850):rand(110,340),choice(SKINS).id,w.name,false);worms[i].fx.shield=2.5;
   },2400);
  }
 }
@@ -759,7 +799,7 @@ function eatFood(w,dt){
  const h=w.pts[0],r=radiusOf(w.mass);
  let magnetR=r+46;
  if(w.fx.magnet>0)magnetR+=230;
- if(w.isPlayer)magnetR+=S.skills.magnet*32+(skinBonus('magnet')?90:0);
+ if(w.isPlayer)magnetR+=S.skills.magnet*55+(skinBonus('magnet')?90:0);
  const nearby=[];
  for(let gx=Math.floor((h.x-magnetR-60)/260);gx<=Math.floor((h.x+magnetR+60)/260);gx++)
   for(let gy=Math.floor((h.y-magnetR-60)/260);gy<=Math.floor((h.y+magnetR+60)/260);gy++){
@@ -771,10 +811,19 @@ function eatFood(w,dt){
   if(d<r+f.s*.42){
    {const fi=foods.indexOf(f);if(fi>=0)foods.splice(fi,1)}
    let gain=f.v*(w.fx.x5>0?5:1);
-   if(w.isPlayer&&skinBonus("x5"))gain*=1.6;
-   if(w.isPlayer&&S.gourmet>0)gain*=1.5;
-   if(w.isPlayer&&seasonOf().bonus==="growth")gain*=1.2;
-   if(w.isPlayer){gain*=1+S.skills.score*.15;if(S.mode==="time")gain*=2;
+   if(w.isPlayer){
+    // slow base growth like the original; diminishing as you grow.
+    // Skill upgrades (Food Growth) meaningfully speed it back up.
+    gain*=(w.mass<700?.92:.8)/(1+w.mass/6500);
+    gain*=1+S.skills.score*.30;
+    if(skinBonus("x5"))gain*=1.6;
+    if(S.gourmet>0)gain*=1.5;
+    if(seasonOf().bonus==="growth")gain*=1.2;
+    if(S.mode==="time")gain*=2;
+   }else{
+    gain*=1.45/(1+w.mass/24000); // bots eat & grow faster, gentler diminishing
+   }
+   if(w.isPlayer){
     if(f.coin){addCoins(2*(S.mode==="time"?2:1),f.x,f.y);S.piggy=Math.min(1500,S.piggy+(S.mode==="time"?5:3));sCoin()}else sEat();
     if(f.v>=14)float(f.x,f.y,"+"+Math.round(gain),"#b6ff4d");
    }
@@ -787,8 +836,8 @@ function eatFood(w,dt){
   if(Math.hypot(p.x-h.x,p.y-h.y)<r+30){
    powers.splice(i,1);
    const dur=w.isPlayer?1+S.skills.duration*.25:1;
-   if(p.kind==="chest"){const c=w.isPlayer?irand(120,320):0;burst(p.x,p.y,"#ffd700",34,340);if(w.isPlayer){addCoins(c,p.x,p.y);banner("🧰 Treasure +"+c+"!");sCoin();sPower()}w.mass+=260;if(S.mode==="treasure")setTimeout(()=>spawnPower(undefined,undefined,"chest"),4000)}
-   else if(p.kind==="gift"){burst(p.x,p.y,"#ff7bc0",26,300);if(w.isPlayer){const c=irand(60,180);addCoins(c,p.x,p.y);S.magnet++;S.shield++;banner("🎁 Gift +"+c+" 🪙 +🛡️");sPower();updateCoins();save()}w.mass+=120}
+   if(p.kind==="chest"){const c=w.isPlayer?irand(120,320):0;burst(p.x,p.y,"#ffd700",34,340);if(w.isPlayer){addCoins(c,p.x,p.y);banner("🧰 Treasure +"+c+"!");sCoin();sPower()}w.mass+=w.isPlayer?130:260;if(S.mode==="treasure")setTimeout(()=>spawnPower(undefined,undefined,"chest"),4000)}
+   else if(p.kind==="gift"){burst(p.x,p.y,"#ff7bc0",26,300);if(w.isPlayer){const c=irand(60,180);addCoins(c,p.x,p.y);S.magnet++;S.shield++;banner("🎁 Gift +"+c+" 🪙 +🛡️");sPower();updateCoins();save()}w.mass+=w.isPlayer?60:120}
    else{w.fx[p.kind]=Math.max(w.fx[p.kind],(p.kind==="x5"?14:18)*dur);if(w.isPlayer){banner(p.e+" "+p.label+"!");sPower()}}
   }
  }
@@ -1189,10 +1238,11 @@ function showMenu(){
  $("timer").style.display="none";
  const lvl=levelOf(),cur=S.xp-xpFor(lvl),need=xpFor(lvl+1)-xpFor(lvl);
  const modes=[["infinity","♾️","Infinity","No time limit"],["time","⏱️","Time 3:00","Double coins!"],["treasure","🧰","Treasure","Find hidden chests"]];
- ui.innerHTML='<div class="overlay"><div class="card">'+
+ ui.innerHTML='<div class="overlay menuoverlay"><div class="card menucard">'+
+ '<button class="gearbtn" id="settingsBtn" title="Settings">⚙️</button>'+
  '<h1>🐛 Hungry <span class="y">Worm</span> Arena</h1>'+
  '<div class="sub">Eat 🍕 Grow 👑 Trap rivals! • <b style="color:#ffe45e">'+seasonOf().name+' '+seasonOf().label+'</b></div>'+
- '<div><b>⭐ Lv '+lvl+'</b> '+(rankOf()?'&nbsp; '+rankOf()[1]+' '+rankOf()[0]:"")+' &nbsp; 🪙 '+S.coins.toLocaleString()+' &nbsp; 🍎 '+S.apples+'/20 &nbsp; 🏆 '+Math.floor(S.best).toLocaleString()+'</div>'+
+ '<div class="menustats"><b>⭐ Lv '+lvl+'</b> '+(rankOf()?'&nbsp; '+rankOf()[1]+' '+rankOf()[0]:"")+' &nbsp; 🪙 '+S.coins.toLocaleString()+' &nbsp; 🍎 '+S.apples+'/20 &nbsp; 🏆 '+Math.floor(S.best).toLocaleString()+'</div>'+
  '<div id="lvlbar"><div id="lvfill" style="width:'+clamp(cur/need*100,0,100)+'%"></div></div>'+
  '<canvas id="prev" width="520" height="150" style="max-width:92%"></canvas>'+
  '<div class="modes">'+modes.map(m=>'<div class="mode'+(S.mode===m[0]?" sel":"")+'" data-mode="'+m[0]+'"><div class="ic">'+m[1]+'</div>'+m[2]+'<small>'+m[3]+'</small></div>').join("")+'</div>'+
@@ -1212,9 +1262,6 @@ function showMenu(){
  '<button class="adchip" id="freeChestBtn">🎬 Free Chest 🧰</button>'+
  '<button class="adchip" id="piggyBtn">🐷 Piggy '+Math.floor(S.piggy)+'/1500</button>'+
  '<button class="adchip" id="gourmetBtn">🍽️ Gourmet +50%'+(S.gourmet>0?" ("+S.gourmet+")":"")+'</button>'+
- '<button class="adchip redeem" id="redeemBtn">🎁 Redeem Invite Code</button>'+
- '<button class="adchip settings" id="settingsBtn">⚙️ Settings</button>'+
- '<button class="adchip exit" id="menuExitBtn">🚪 Exit</button>'+
  '</div>'+
  '</div></div>';
  document.querySelectorAll(".mode").forEach(el=>el.onclick=()=>{audio();S.mode=el.dataset.mode;save();showMenu()});
@@ -1226,7 +1273,7 @@ function showMenu(){
  $("freeChestBtn").onclick=()=>{audio();const left=3600000-(Date.now()-S.chestAt);
   if(left>0){banner("🧰 Chest in "+Math.ceil(left/60000)+" min");return}
   adReward(()=>{S.chestAt=Date.now();const c=irand(200,600);S.coins+=c;S.earned+=c;S.magnet++;S.shield++;save();sCoin();banner("🧰 Chest +"+c+" 🪙");showMenu()})};
- $("piggyBtn").onclick=showShop;$("gourmetBtn").onclick=showShop;$("redeemBtn").onclick=()=>{audio();showRedeem("menu")};tapBtn($("settingsBtn"),()=>{audio();showSettings()});tapBtn($("menuExitBtn"),()=>confirmExit("menu"));
+ $("piggyBtn").onclick=showShop;$("gourmetBtn").onclick=showShop;tapBtn($("settingsBtn"),()=>{audio();showSettings()});
  animatePreview();
 }
 let prevAnim=null;
@@ -1552,7 +1599,7 @@ function startRun(){
  S.games++;weeklyReset();S.weekly.games++;if(S.shield<2)S.shield=2;if(S.magnet<1)S.magnet=1;
  if(S.gourmet>0)S.gourmet--;
  newQuest();save();resetArena(true);
- if(bonusRestart&&player){player.mass+=900;bonusRestart=false;banner("🚀 Bonus size start!")}
+ if(bonusRestart&&player){player.mass+=550;bonusRestart=false;banner("🚀 Bonus size start!")}
  audio();startMusic();
  timeLeft=S.mode==="time"?180:0;
  $("timer").style.display=S.mode==="time"?"inline-block":"none";
@@ -1587,7 +1634,7 @@ function endRun(won){
  (newLvl>oldLvl?'<div class="sub" style="color:#ffe45e;font-size:19px">🎉 Level '+newLvl+'! New skins may be unlocked 👕</div>':"")+
  (!won&&!revived?'<button class="adbtn" id="reviveBtn">🎬 Revive & keep growing</button>':"")+
  (runCoins>0&&!runDoubled?'<button class="adbtn" id="doubleBtn">🎬 Double coins +'+runCoins+' 🪙</button>':"")+
- '<button class="adbtn" id="bonusBtn">🎬 Restart BIGGER (+900)</button>'+
+ '<button class="adbtn" id="bonusBtn">🎬 Restart BIGGER (+550)</button>'+
  '<button class="bigbtn" id="againBtn">▶ Play Again</button>'+
  '<div class="sub">🐷 Piggy: '+Math.floor(S.piggy)+'/1500'+(S.piggy>=750?" — open it in Shop!":"")+'</div>'+
  '<div class="rowbtns"><button class="sbtn" id="menuBtn">🏠 Menu</button><button class="sbtn" id="wardBtn2">👕 Wardrobe</button></div>'+
