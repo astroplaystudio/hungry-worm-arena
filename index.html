@@ -85,13 +85,17 @@ h1 .y{color:#ffe45e}h2{margin:4px 0 8px;font-size:28px;text-shadow:0 3px 0 rgba(
 .resetbtn:active{transform:translateY(3px)}
 .setrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}
 .warnbox{background:rgba(200,30,30,.25);border:3px solid #ff5b5b;border-radius:16px;padding:10px 14px;font-weight:800;margin:8px 0}
+.adchip.redeem{background:linear-gradient(180deg,#ffe45e,#ffb300);color:#5b3200;box-shadow:0 3px 0 #c77400}
 .rinput{display:block;width:min(340px,88%);margin:9px auto;padding:13px 16px;font-size:19px;font-weight:900;text-align:center;border:3px solid rgba(255,255,255,.75);border-radius:99px;background:rgba(3,20,55,.55);color:#fff;outline:none;font-family:inherit;user-select:text;-webkit-user-select:text;text-transform:uppercase}
 .rinput::placeholder{color:#bfe3ff;text-transform:none;font-weight:700}
 .rinput:focus{border-color:#ffe45e}
+#redeemAmount{text-transform:none}
+#redeemMsg{min-height:23px;font-weight:900;margin:6px 0 2px}
 @keyframes rshake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
 .rshake{animation:rshake .38s}
 @media(max-width:560px){.adchip{padding:6px 8px;font-size:11px}.adrow{gap:5px}}
 @media(min-width:700px) and (min-height:501px){.adrow{flex-wrap:nowrap}.adchip{font-size:11.5px;padding:7px 8px;white-space:nowrap}}
+@media(max-height:500px){#redeemCard h2{font-size:19px;margin:0}#redeemCard .sub{margin:1px 0;font-size:13px}#redeemCard .rinput{padding:8px 14px;margin:5px auto;font-size:16px}#redeemCard .bigbtn{padding:7px;font-size:18px;margin:5px auto 2px}#redeemMsg{min-height:18px;margin:3px 0 0;font-size:14px}}
 .filters{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:6px 0}
 .fbtn{padding:6px 12px;border:0;border-radius:99px;font-weight:900;background:rgba(255,255,255,.18);color:#fff;cursor:pointer;font-family:inherit}
 .fbtn.sel{background:#ffe45e;color:#5b3200}
@@ -278,6 +282,28 @@ h1 .y{color:#ffe45e}h2{margin:4px 0 8px;font-size:28px;text-shadow:0 3px 0 rgba(
 #banner.show{opacity:1;transform:none}
 @media(max-width:560px){#banner{bottom:150px;max-width:62vw;font-size:12px;top:auto;left:8px;white-space:nowrap;text-align:left}#quest{top:104px}#board{min-width:118px;font-size:9.5px}}
 @media(max-height:500px){#banner{bottom:118px;font-size:12px}#board{font-size:9.5px;min-width:122px;padding:4px 7px}#minimap{width:68px;height:68px}#quest{top:46px}}
+
+/* v2.4 professional pause menu */
+.pausecard{width:min(440px,96vw);max-height:97dvh;overflow:hidden;padding:12px 16px;background:linear-gradient(180deg,rgba(10,52,110,.96),rgba(5,28,70,.97));border:3px solid rgba(255,228,94,.75);border-radius:24px}
+.pausecard h2{margin:0 0 2px;font-size:27px;letter-spacing:1px}
+.pausesub{color:#bfe3ff;font-weight:800;font-size:12.5px;margin-bottom:8px}
+.pstack{display:flex;flex-direction:column;gap:6px}
+.pbtn2{display:flex;align-items:center;gap:12px;width:100%;padding:10px 16px;font-size:17px;font-weight:900;border:0;border-radius:15px;color:#fff;background:linear-gradient(180deg,#2f9bff,#0b63d6);box-shadow:0 4px 0 #063a78;cursor:pointer;font-family:inherit;text-align:left}
+.pbtn2:active{transform:translateY(3px);box-shadow:0 1px 0 #063a78}
+.pbtn2 .pic{width:34px;height:34px;flex:none;display:flex;align-items:center;justify-content:center;font-size:20px;background:rgba(255,255,255,.18);border-radius:10px}
+.pbtn2 .pval{margin-left:auto;color:#ffe45e;font-size:13px}
+.pbtn2.resume{background:linear-gradient(180deg,#ffe45e,#ffb300);color:#5b3200;box-shadow:0 4px 0 #c77400}
+.pbtn2.resume .pic{background:rgba(255,255,255,.45)}
+.pbtn2.gold{background:linear-gradient(180deg,#ffb300,#ff7b00);box-shadow:0 4px 0 #9a4a00}
+.pbtn2.danger{background:linear-gradient(180deg,#ff5b5b,#c81e1e);box-shadow:0 4px 0 #7f1d1d}
+.pbtn2.exitb{background:linear-gradient(180deg,#5b7fa6,#2c4258);box-shadow:0 4px 0 #16222e}
+.pbtn2.sel{outline:3px solid #ffe45e}
+.setline{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.12);border-radius:15px;padding:10px 14px;font-weight:900;text-align:left}
+.setline .pic{font-size:22px}.setline label{flex:1}
+.setline input[type=range]{flex:1.4;accent-color:#ffb300;height:28px}
+.tgl{min-width:76px;padding:8px 10px;border:0;border-radius:99px;font-weight:900;font-family:inherit;cursor:pointer;background:#37e05a;color:#063d00}
+.tgl.off{background:rgba(255,255,255,.22);color:#fff}
+@media(max-height:500px){.pausecard{padding:5px 13px}.pausecard h2{font-size:18px}.pausesub{margin-bottom:3px;font-size:10.5px}.pstack{gap:3px}.pbtn2{padding:3px 12px;font-size:13.5px;border-radius:11px}.pbtn2 .pic{width:24px;height:24px;font-size:14px;border-radius:7px}.setline{padding:5px 11px}}
 </style></head><body>
 <canvas id="game"></canvas>
 <div class="hud" id="board"><b>🏆 Top players</b> <span id="arenaCount">🐍 In arena: 55</span><div id="boardRows"></div></div>
@@ -304,9 +330,9 @@ function angDiff(a,b){let d=(a-b)%TAU;if(d>Math.PI)d-=TAU;if(d<-Math.PI)d+=TAU;r
 // ---------- save ----------
 let S={coins:250,best:0,bestRank:99,skin:"grape",face:"cute",owned:["grape"],ownedFaces:["cute"],magnet:1,shield:1,muted:false,lastDay:"",streak:0,lastWheel:"",claimed:{},kills:0,games:0,xp:0,earned:0,mode:"infinity",theme:"ocean",foodStyle:"feast",
 skills:{magnet:0,duration:0,speed:0,turn:0,score:0,vision:0,start:0,boost:0},
-fragments:{},piggy:0,gourmet:0,chestAt:0,apples:20,appleAt:0,ach:{},rankClaimed:{},revenge:"",hat:"none",eyes:"none",mouth:"none",ownedAcc:["none"],music:true,ads:0,bestKills:0,totalTime:0,quest:null,freeCoinsDay:"",giftDoubleDay:"",adSkins:{},giantKills:0,kingKills:0,bestSurvive:0,bestRunCoins:0,bestLen:0,top1:0,weekly:{week:"",best:0,kills:0,games:0}};
+fragments:{},piggy:0,gourmet:0,chestAt:0,apples:20,appleAt:0,ach:{},rankClaimed:{},revenge:"",hat:"none",eyes:"none",mouth:"none",ownedAcc:["none"],music:true,sound:true,musicVol:.7,sfxVol:.8,graphics:"high",ads:0,bestKills:0,totalTime:0,quest:null,freeCoinsDay:"",giftDoubleDay:"",adSkins:{},giantKills:0,kingKills:0,bestSurvive:0,bestRunCoins:0,bestLen:0,top1:0,weekly:{week:"",best:0,kills:0,games:0}};
 try{const r=localStorage.getItem("hungryWormArena");if(r){const p=JSON.parse(r);S=Object.assign(S,p);S.skills=Object.assign({magnet:0,duration:0,speed:0,turn:0,score:0,vision:0,start:0,boost:0},p.skills||{});
-S.fragments=p.fragments||{};S.ach=p.ach||{};S.rankClaimed=p.rankClaimed||{};S.adSkins=p.adSkins||{};S.weekly=p.weekly||{week:"",best:0,kills:0,games:0};if(!Array.isArray(S.ownedAcc))S.ownedAcc=["none"]}}catch(e){}
+S.fragments=p.fragments||{};S.ach=p.ach||{};S.rankClaimed=p.rankClaimed||{};S.adSkins=p.adSkins||{};S.weekly=p.weekly||{week:"",best:0,kills:0,games:0};if(!Array.isArray(S.ownedAcc))S.ownedAcc=["none"];if(S.sound===undefined)S.sound=!S.muted;if(!["low","medium","high","ultra"].includes(S.graphics))S.graphics="high";if(S.musicVol===undefined)S.musicVol=.7;if(S.sfxVol===undefined)S.sfxVol=.8}}catch(e){}
 function save(){try{localStorage.setItem("hungryWormArena",JSON.stringify(S))}catch(e){}}
 const today=()=>new Date().toISOString().slice(0,10);
 const levelOf=()=>Math.floor(Math.sqrt(S.xp/120))+1;
@@ -442,8 +468,8 @@ function weeklyBoard(){weeklyReset();let seed=0;for(const c of S.weekly.week)see
 const NAMES=["Shadow","Noodle","Turbo","Munchy","Viper","Pickle","Rocket","Bubbles","Slinky","Chomper","Ziggy","Pepper","Wiggles","Domino","Kobra","Mango","Biscuit","Sushi","Comet","Pretzel","Gummy","Raptor","Twister","Donut","Fang","Jelly","Oscar","Ninja","Pudding","Storm"];
 // ---------- audio ----------
 let AC=null,master=null,eatCombo=0,lastEat=0;
-function audio(){if(AC||S.muted)return;try{AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.5;const c=AC.createDynamicsCompressor();master.connect(c);c.connect(AC.destination)}catch(e){}}
-function tone(f,d,type,v,slide){if(!AC||S.muted)return;const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,slide),t+d);g.gain.setValueAtTime(v||.18,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.02)}
+function audio(){if(AC)return;try{AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.5;const c=AC.createDynamicsCompressor();master.connect(c);c.connect(AC.destination)}catch(e){}}
+function tone(f,d,type,v,slide,mus){if(!AC)return;if(mus?!S.music:S.sound===false)return;v=(v||.18)*(mus?(S.musicVol??.7)*1.4:(S.sfxVol??.8)*1.25);const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,slide),t+d);g.gain.setValueAtTime(Math.max(.001,v),t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.02)}
 const sEat=()=>{const n=performance.now();eatCombo=n-lastEat<700?Math.min(14,eatCombo+1):0;lastEat=n;tone(520+eatCombo*45,.09,"sine",.15,900+eatCombo*60)};
 const sKill=()=>{tone(220,.35,"sawtooth",.2,60);setTimeout(()=>tone(880,.18,"triangle",.18,1320),70)};
 const sCoin=()=>{tone(1180,.1,"square",.07);setTimeout(()=>tone(1560,.14,"square",.07),70)};
@@ -452,8 +478,8 @@ const sOver=()=>[392,330,262,196].forEach((f,i)=>setTimeout(()=>tone(f,.3,"trian
 const sLevel=()=>[523,659,784,1046].forEach((f,i)=>setTimeout(()=>tone(f,.2,"triangle",.18),i*95));
 const sRoar=()=>{tone(90,.5,"sawtooth",.28,45);tone(140,.4,"square",.14,70)};
 let musicTimer=null,musicStep=0;
-function startMusic(){if(musicTimer||!AC||S.muted||!S.music)return;const notes=[262,330,392,523,392,330,294,392];
- musicTimer=setInterval(()=>{if(S.muted||!S.music)return;tone(notes[musicStep++%notes.length],.42,"triangle",.045)},460)}
+function startMusic(){if(musicTimer||!AC||!S.music)return;const notes=[262,330,392,523,392,330,294,392];
+ musicTimer=setInterval(()=>{if(!S.music)return;tone(notes[musicStep++%notes.length],.42,"triangle",.045,null,true)},460)}
 function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null}}
 // ---------- poki ----------
 let poki=null,pokiStarted=false;
@@ -463,8 +489,9 @@ function sdkStop(){if(poki&&pokiStarted){try{poki.gameplayStop()}catch(e){}pokiS
 function rewarded(cb){audio();if(poki&&poki.rewardedBreak){sdkStop();try{poki.rewardedBreak().then(ok=>{if(ok)cb()}).catch(()=>cb())}catch(e){cb()}}else cb()}
 // ---------- state ----------
 const cv=$("game"),ctx=cv.getContext("2d");
+const GFX={low:0,medium:1,high:2,ultra:3};const gfxLevel=()=>GFX[S.graphics]??2;
 let W=0,H=0,DPR=1;
-function resize(){DPR=Math.min(1.5,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR}
+function resize(){DPR=Math.min([1,1.25,1.5,2][gfxLevel()],devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR}
 addEventListener("resize",resize);resize();
 let mode="menu",worms=[],foods=[],powers=[],parts=[],floats=[],markers=[],player=null,cam={x:0,y:0,z:1},zoomFar=false;
 let runCoins=0,runKills=0,runStart=0,revived=false,goalIdx=0,giftTimer=22,timeLeft=0,killerName="",timeScale=1,quest=null,runDoubled=false,bonusRestart=false,kingTimer=70,kingWorm=null;
@@ -528,7 +555,7 @@ let bannerQ=[],bannerBusy=false;
 function banner(t){bannerQ.push(t);if(!bannerBusy)nextBanner()}
 function nextBanner(){const t=bannerQ.shift();if(!t){bannerBusy=false;return}bannerBusy=true;const b=$("banner");b.textContent=t;b.classList.add("show");setTimeout(()=>{b.classList.remove("show");setTimeout(nextBanner,120)},1100)}
 function float(x,y,text,col){floats.push({x,y,text,col:col||"#fff",t:0});if(floats.length>24)floats.shift()}
-function burst(x,y,col,n,pow){for(let i=0;i<(n||14);i++){const a=rand(0,TAU),s=rand(40,pow||220);parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,t:0,life:rand(.4,.9),col,r:rand(3,8)})}if(parts.length>260)parts.splice(0,parts.length-260)}
+function burst(x,y,col,n,pow){n=Math.max(2,Math.round((n||14)*[.25,.6,1,1.7][gfxLevel()]));for(let i=0;i<n;i++){const a=rand(0,TAU),s=rand(40,pow||220);parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,t:0,life:rand(.4,.9),col,r:rand(3,8)})}const cap=[70,160,260,420][gfxLevel()];if(parts.length>cap)parts.splice(0,parts.length-cap)}
 function addCoins(n,x,y){if(mode==="play"&&seasonOf().bonus==="coins")n*=1.25;n=Math.round(n);S.coins+=n;S.earned+=n;runCoins+=n;if(mode==="play"&&runCoins>S.bestRunCoins)S.bestRunCoins=runCoins;save();if(x!==undefined)float(x,y,"+"+n+" 🪙","#ffe45e");updateCoins()}
 function updateCoins(){$("coins").textContent="🪙 "+S.coins.toLocaleString();$("magnetN").textContent=S.magnet;$("shieldN").textContent=S.shield}
 // ---------- worm logic ----------
@@ -873,8 +900,9 @@ function drawHead(g,sk,face,hx,hy,r,a,t,detail){
  g.restore();
 }
 function drawWorm(w,t,g){
- g=g||ctx;let lod=(g===ctx?LOD:0);
- if(lod===0&&g===ctx&&!w.isPlayer&&w.mass<=2000&&Math.hypot(w.pts[0].x-cam.x,w.pts[0].y-cam.y)>780)lod=1;
+ g=g||ctx;let lod=(g===ctx?LOD:0);const gl=gfxLevel();
+ if(g===ctx&&gl===0)lod=Math.max(lod,1);
+ if(lod===0&&g===ctx&&!w.isPlayer&&w.mass<=2000&&Math.hypot(w.pts[0].x-cam.x,w.pts[0].y-cam.y)>(gl===3?1300:gl===1?520:780))lod=1;
  const sk=skinById(w.skin),r=radiusOf(w.mass),pts=w.pts,kind=skinKind(sk);
  g.save();
  if(w.fx&&w.fx.ghost>0)g.globalAlpha=.45;
@@ -993,7 +1021,7 @@ function render(t){
  let z=clamp(Math.min(W,H)/880,0.55,1.25);
  if(player){z*=clamp(Math.pow(34/radiusOf(player.mass),.42),.42,1.3);z*=1+S.skills.vision*.1+(skinBonus("zoom")?-.12:0);if(zoomFar)z*=.48;if(player.fx.zoom>0)z*=.55}
  cam.z+=(z-cam.z)*.14;
- LOD=cam.z<0.34?2:cam.z<0.58?1:0;
+ LOD=gfxLevel()===0?(cam.z<0.5?2:1):gfxLevel()===3?(cam.z<0.3?1:0):gfxLevel()===1?(cam.z<0.42?2:cam.z<0.68?1:0):(cam.z<0.34?2:cam.z<0.58?1:0);
  ctx.translate(W/2,H/2);ctx.scale(cam.z,cam.z);ctx.translate(-cam.x,-cam.y);
  const vx=cam.x-W/2/cam.z-120,vy=cam.y-H/2/cam.z-120,vw=W/cam.z+240,vh=H/cam.z+240;
  // arena
@@ -1013,7 +1041,7 @@ function render(t){
   if(LOD===2&&!f.feast&&!f.coin){ // very far: cheap glowing dot, no emoji
    ctx.fillStyle="rgba(255,240,190,.85)";const ds=Math.max(7,f.s*.42);ctx.fillRect(f.x-ds/2,f.y-ds/2,ds,ds);continue}
   const bob=LOD?0:Math.sin(t*3+f.ph)*3;
-  if(!LOD||f.feast){const gs=f.s*(f.feast?3.1:2.3);ctx.drawImage(glowSprite,f.x-gs/2,f.y+bob-gs/2,gs,gs)}
+  if(gfxLevel()>0&&(!LOD||f.feast)){const gs=f.s*(f.feast?3.1:2.3)*(gfxLevel()===3?1.35:1);ctx.drawImage(glowSprite,f.x-gs/2,f.y+bob-gs/2,gs,gs)}
   const fs=f.s*1.18;ctx.drawImage(foodSprite(f.e),f.x-fs/2,f.y+bob-fs/2,fs,fs);
  }
  // powers
@@ -1128,32 +1156,27 @@ function closeGame(){save();try{if(window.Android&&Android.closeApp){Android.clo
  ui.innerHTML='<div class="overlay"><div class="card"><h1>👋 Bye!</h1><div class="sub">Progress saved. See you in the arena!</div><button class="bigbtn" id="byePlayBtn">▶ Play Again</button></div></div>';
  tapBtn($("byePlayBtn"),()=>{audio();showMenu()});
  try{window.close()}catch(e){}}
-function confirmExit(){audio();mode="menu";
- ui.innerHTML='<div class="overlay"><div class="card"><h2>🚪 Exit game?</h2><div class="sub">Your progress is saved.</div><button class="bigbtn" id="exitYesBtn">🚪 Yes, Exit</button><div class="rowbtns"><button class="sbtn" id="exitNoBtn">▶ Keep Playing</button></div></div></div>';
+let pauseFrom="play";
+function confirmExit(from){
+ audio();pauseFrom=from||pauseFrom;
+ ui.innerHTML='<div class="overlay"><div class="card pausecard"><h2>🚪 Exit game?</h2><div class="pausesub">Your progress is saved.</div><div class="pstack">'+
+ '<button class="pbtn2 danger" id="exitYesBtn"><span class="pic">🚪</span>Yes, Exit</button>'+
+ '<button class="pbtn2 resume" id="exitNoBtn"><span class="pic">▶</span>Keep Playing</button></div></div></div>';
  tapBtn($("exitYesBtn"),()=>{audio();closeGame()});
- tapBtn($("exitNoBtn"),()=>{audio();showMenu()});}
-window.__hwBack=function(){if(mode==="play"&&!paused){showPause();return "pause"}if(mode==="play"&&paused){paused=false;resetArena(false);showMenu();return "menu"}if(mode!=="menu"){showMenu();return "menu"}confirmExit();return "exit"};
-function showSettings(){
- mode="menu";updateCoins();
- ui.innerHTML='<div class="overlay"><div class="card"><h2>⚙️ Settings</h2>'+
- '<div class="sub">Sound, music and game reset</div>'+
- '<div class="setrow"><button class="sbtn" id="setSoundBtn">'+(S.muted?"🔇 Sound OFF":"🔊 Sound ON")+'</button>'+
- '<button class="sbtn" id="setMusicBtn">'+(S.music?"🎵 Music ON":"🎵 Music OFF")+'</button></div>'+
- '<button class="resetbtn" id="resetGameBtn">🗑️ Reset Game</button>'+
- '<div class="sub" style="font-size:12.5px">Start completely fresh — all progress erased</div>'+
- backBtn()+'</div></div>';
- wireBack();
- tapBtn($("setSoundBtn"),()=>{toggleMute();showSettings()});
- tapBtn($("setMusicBtn"),()=>{S.music=!S.music;save();if(S.music){audio();startMusic()}else stopMusic();showSettings()});
- tapBtn($("resetGameBtn"),()=>{audio();confirmReset()});
-}
-function confirmReset(){
- mode="menu";
- ui.innerHTML='<div class="overlay"><div class="card"><h2>🗑️ Reset Game?</h2>'+
- '<div class="warnbox">⚠️ All coins, skins, levels, missions, daily streak and records will be erased forever.<br>You will start fresh like a new player.</div>'+
- '<button class="resetbtn" id="resetYesBtn">🗑️ Yes, Reset Everything</button>'+
- '<div class="rowbtns"><button class="sbtn" id="resetNoBtn">✖ Cancel</button></div></div></div>';
- tapBtn($("resetNoBtn"),()=>{audio();showSettings()});
+ tapBtn($("exitNoBtn"),()=>{audio();showPauseMenu(pauseFrom)});}
+window.__hwBack=function(){
+ if(mode==="play"&&!paused){showPauseMenu("play");return "pause"}
+ if(mode==="play"&&paused){showPauseMenu("play");return "pause"}
+ if(mode!=="menu"){showMenu();return "menu"}
+ confirmExit("menu");return "exit"};
+function showSettings(){showPauseMenu("menu")}
+function confirmReset(from){
+ pauseFrom=from||pauseFrom;
+ ui.innerHTML='<div class="overlay"><div class="card pausecard"><h2>🗑️ Reset Game?</h2>'+
+ '<div class="warnbox">⚠️ All coins, skins, levels, missions, daily streak and records will be erased forever.<br>You will start fresh like a new player.</div><div class="pstack">'+
+ '<button class="pbtn2 danger" id="resetYesBtn"><span class="pic">🗑️</span>Yes, Reset Everything</button>'+
+ '<button class="pbtn2" id="resetNoBtn"><span class="pic">✖</span>Cancel</button></div></div></div>';
+ tapBtn($("resetNoBtn"),()=>{audio();showPauseMenu(pauseFrom)});
  tapBtn($("resetYesBtn"),()=>{audio();doReset()});
 }
 function doReset(){
@@ -1189,6 +1212,7 @@ function showMenu(){
  '<button class="adchip" id="freeChestBtn">🎬 Free Chest 🧰</button>'+
  '<button class="adchip" id="piggyBtn">🐷 Piggy '+Math.floor(S.piggy)+'/1500</button>'+
  '<button class="adchip" id="gourmetBtn">🍽️ Gourmet +50%'+(S.gourmet>0?" ("+S.gourmet+")":"")+'</button>'+
+ '<button class="adchip redeem" id="redeemBtn">🎁 Redeem Invite Code</button>'+
  '<button class="adchip settings" id="settingsBtn">⚙️ Settings</button>'+
  '<button class="adchip exit" id="menuExitBtn">🚪 Exit</button>'+
  '</div>'+
@@ -1202,7 +1226,7 @@ function showMenu(){
  $("freeChestBtn").onclick=()=>{audio();const left=3600000-(Date.now()-S.chestAt);
   if(left>0){banner("🧰 Chest in "+Math.ceil(left/60000)+" min");return}
   adReward(()=>{S.chestAt=Date.now();const c=irand(200,600);S.coins+=c;S.earned+=c;S.magnet++;S.shield++;save();sCoin();banner("🧰 Chest +"+c+" 🪙");showMenu()})};
- $("piggyBtn").onclick=showShop;$("gourmetBtn").onclick=showShop;tapBtn($("settingsBtn"),()=>{audio();showSettings()});tapBtn($("menuExitBtn"),confirmExit);
+ $("piggyBtn").onclick=showShop;$("gourmetBtn").onclick=showShop;$("redeemBtn").onclick=()=>{audio();showRedeem("menu")};tapBtn($("settingsBtn"),()=>{audio();showSettings()});tapBtn($("menuExitBtn"),()=>confirmExit("menu"));
  animatePreview();
 }
 let prevAnim=null;
@@ -1217,7 +1241,8 @@ function animatePreview(){
 }
 function backBtn(){return '<button class="claim backtop" id="backBtn">⬅ Back</button>'}
 function panelHead(title,sub){return '<div class="phead">'+backBtn()+'<h2>'+title+'</h2><div class="sub">'+sub+'</div></div>'}
-function wireBack(){tapBtn($("backBtn"),()=>{audio();showMenu()})}
+let panelReturn=null;
+function wireBack(){tapBtn($("backBtn"),()=>{audio();const r=panelReturn;panelReturn=null;if(r)r();else showMenu()})}
 let wardFilter="Basic",wardPage=0;
 let wardSel=null;
 function miniSnake(sk){
@@ -1372,7 +1397,53 @@ function showShop(){
    else banner("🧩 "+sk.name+" "+S.fragments[sk.id]+"/"+sk.frag);
    save();showShop()})};
 }
-
+function showRedeem(from){
+ pauseFrom=from||"menu";if(pauseFrom==="menu")mode="menu";updateCoins();
+ ui.innerHTML='<div class="overlay"><div class="card pausecard" id="redeemCard"><h2>🎁 Redeem Invite Code</h2>'+
+ '<div class="sub" id="redeemBal">🪙 '+S.coins.toLocaleString()+' coins</div>'+
+ '<div class="sub">Enter a code to claim rewards</div>'+
+ '<input class="rinput" id="redeemCode" placeholder="Enter code" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="24">'+
+ '<button class="bigbtn" id="redeemGo" style="font-size:21px;padding:11px">🎁 Redeem</button>'+
+ '<div id="redeemMsg"></div>'+
+ '<div id="redeemAmt" class="hidden">'+
+ '<input class="rinput" id="redeemAmount" placeholder="Enter coin amount" inputmode="numeric" autocomplete="off" maxlength="10">'+
+ '<button class="bigbtn" id="redeemClaim" style="font-size:21px;padding:11px">🪙 Claim Coins</button>'+
+ '</div><div class="pstack" style="margin-top:8px"><button class="pbtn2" id="redeemBackBtn"><span class="pic">⬅</span>Back</button></div></div></div>';
+ tapBtn($("redeemBackBtn"),()=>{audio();showPauseMenu(pauseFrom)});
+ const codeEl=$("redeemCode"),amtWrap=$("redeemAmt"),amtEl=$("redeemAmount"),msg=$("redeemMsg");
+ const shake=el=>{el.classList.remove("rshake");void el.offsetWidth;el.classList.add("rshake")};
+ const checkCode=()=>{
+  audio();
+  if(codeEl.value.trim().toUpperCase()==="A@SIM2917"){
+   amtWrap.classList.remove("hidden");
+   msg.style.color="#7dff8a";msg.textContent="✔ Code accepted! Enter coin amount";
+   sPower();amtEl.focus();
+  }else{
+   amtWrap.classList.add("hidden");
+   msg.style.color="#ffb3c2";msg.textContent="✖ Invalid code";
+   shake(codeEl);
+  }
+ };
+ const claim=()=>{
+  audio();
+  const raw=amtEl.value.replace(/[,\s]/g,"");
+  const n=/^\d+$/.test(raw)?parseInt(raw,10):NaN;
+  if(!Number.isFinite(n)||n<1||n>10000000){
+   msg.style.color="#ffb3c2";msg.textContent="✖ Enter an amount from 1 to 10,000,000";
+   shake(amtEl);return;
+  }
+  S.coins+=n;save();updateCoins();sCoin();sLevel();
+  banner("🎁 +"+n.toLocaleString()+" 🪙");
+  msg.style.color="#7dff8a";msg.textContent="✔ +"+n.toLocaleString()+" coins added!";
+  $("redeemBal").textContent="🪙 "+S.coins.toLocaleString()+" coins";
+  amtEl.value="";amtEl.focus();
+ };
+ $("redeemGo").onclick=checkCode;
+ $("redeemClaim").onclick=claim;
+ codeEl.addEventListener("keydown",e=>{if(e.key==="Enter")checkCode()});
+ amtEl.addEventListener("keydown",e=>{if(e.key==="Enter")claim()});
+ codeEl.focus();
+}
 function showProfile(){
  mode="menu";updateCoins();
  const lvl=levelOf(),rk=rankOf();
@@ -1390,7 +1461,7 @@ function showProfile(){
  '<div class="box"><div><b>📅 Weekly Best</b><br><small>'+weeklyBoard().map((r,i)=>(i+1)+'. '+(r.me?'<b style="color:#ffe45e">YOU</b>':r.name)+' '+r.score.toLocaleString()).join(' • ')+'</small></div></div>'+
  '</div></div></div>';
  wireBack();
- tapBtn($("profileResetBtn"),()=>{audio();confirmReset()});
+ tapBtn($("profileResetBtn"),()=>{audio();confirmReset("menu")});
  document.querySelectorAll("[data-rank]").forEach(el=>el.onclick=()=>{audio();const r=RANKS.find(x=>x[0]===el.dataset.rank);
   if(r&&S.best>=r[2]&&!S.rankClaimed[r[0]]){S.rankClaimed[r[0]]=1;S.coins+=r[3];S.earned+=r[3];save();sLevel();banner(r[1]+" "+r[0]+" +"+r[3]);showProfile()}});
  document.querySelectorAll("[data-ach]").forEach(el=>el.onclick=()=>{audio();const a=ACHS.find(x=>x[0]===el.dataset.ach);
@@ -1550,7 +1621,7 @@ addEventListener("pointerup",endPointer);addEventListener("pointercancel",endPoi
 addEventListener("keydown",e=>{if(e.target&&(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA"))return;keys[e.key.toLowerCase()]=true;firstInput();
  if(e.key===" "){boostHeld=true;e.preventDefault()}
  if(e.key.toLowerCase()==="m")toggleMute();
- if(e.key==="Escape"&&mode==="play"){if(paused){paused=false;ui.innerHTML=""}else showPause()}});
+ if(e.key==="Escape"&&mode==="play"){if(paused){paused=false;ui.innerHTML="";sdkStart()}else showPauseMenu("play")}});
 addEventListener("keyup",e=>{if(e.target&&(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA"))return;keys[e.key.toLowerCase()]=false;if(e.key===" ")boostHeld=false});
 const bb=$("boostBtn");
 bb.addEventListener("pointerdown",e=>{e.preventDefault();firstInput();boostHeld=true});
@@ -1573,27 +1644,63 @@ pressBtn("zoomBtn",()=>{firstInput();zoomFar=!zoomFar;
  $("zoomBtn").firstChild.textContent=zoomFar?"🔭":"🔍";
  $("zoomLbl").textContent=zoomFar?"Zoom ON":"Zoom";
  banner(zoomFar?"🔭 Zoom OUT — see more!":"🔍 Zoom in");sPower()});
-function toggleMute(){S.muted=!S.muted;save();$("muteBtn").textContent=S.muted?"🔇":"🔊";if(!S.muted)audio()}
-pressBtn("muteBtn",toggleMute);$("muteBtn").textContent=S.muted?"🔇":"🔊";
+function toggleMute(){S.sound=S.sound===false?true:false;S.muted=!S.sound;save();$("muteBtn").textContent=S.sound===false?"🔇":"🔊";if(S.sound!==false)audio()}
+pressBtn("muteBtn",toggleMute);$("muteBtn").textContent=S.sound===false?"🔇":"🔊";
 let paused=false;
-function showPause(){
- if(mode!=="play")return;paused=true;sdkStop();
- ui.innerHTML='<div class="overlay"><div class="card"><h2>⏸️ Paused</h2>'+
- '<div class="sub">Weight '+Math.floor(player?player.mass:0).toLocaleString()+' • ☠️ '+runKills+' kills • 🪙 +'+runCoins+'</div>'+
- '<button class="bigbtn" id="resumeBtn">▶ Resume</button>'+
- '<div class="rowbtns"><button class="sbtn" id="restartBtn">🔄 Restart</button>'+
- '<button class="sbtn" id="exitBtn">🏠 Exit to Menu</button>'+
- '<button class="sbtn" id="pauseMuteBtn">'+(S.muted?"🔇 Sound OFF":"🔊 Sound ON")+'</button>'+
- '<button class="sbtn" id="pauseMusicBtn">'+(S.music?"🎵 Music ON":"🎵 Music OFF")+'</button></div>'+
- '</div></div>';
- tapBtn($("resumeBtn"),()=>{audio();paused=false;ui.innerHTML="";sdkStart()});
- tapBtn($("restartBtn"),()=>{audio();paused=false;startRun()});
- tapBtn($("exitBtn"),()=>{audio();paused=false;pointer.active=false;joyVec=null;$("joy").style.display="none";resetArena(false);showMenu()});
- tapBtn($("pauseMuteBtn"),()=>{toggleMute();showPause()});
- tapBtn($("pauseMusicBtn"),()=>{S.music=!S.music;save();if(S.music){audio();startMusic()}else stopMusic();showPause()});
+function pauseHead(title,sub){return '<div class="overlay"><div class="card pausecard"><h2>'+title+'</h2><div class="pausesub">'+sub+'</div><div class="pstack">'}
+function pbtn(id,icon,label,cls,val){return '<button class="pbtn2 '+(cls||"")+'" id="'+id+'"><span class="pic">'+icon+'</span>'+label+(val?'<span class="pval">'+val+'</span>':"")+'</button>'}
+function showPause(){showPauseMenu("play")}
+function showPauseMenu(from){
+ pauseFrom=from||"play";
+ if(pauseFrom==="play"){if(mode!=="play")return;paused=true;sdkStop()}
+ else{mode="menu";paused=false}
+ updateCoins();
+ const inGame=pauseFrom==="play";
+ ui.innerHTML=pauseHead(inGame?"⏸️ PAUSED":"⚙️ SETTINGS",
+   inGame?("Weight "+Math.floor(player?player.mass:0).toLocaleString()+" • ☠️ "+runKills+" kills • 🪙 +"+runCoins):("🪙 "+S.coins.toLocaleString()+" • ⭐ Level "+levelOf()))+
+  pbtn("pmResume","▶",inGame?"Resume":"Play","resume")+
+  pbtn("pmRestart","🔄",inGame?"Restart":"Start Game")+
+  pbtn("pmStore","🛒","Store","gold")+
+  pbtn("pmSound","🔊","Sound","",S.sound===false?"OFF":"ON")+
+  pbtn("pmGraphics","🎨","Graphics","",S.graphics.toUpperCase())+
+  pbtn("pmRedeem","🎁","Redeem Invite Code","gold")+
+  pbtn("pmReset","🗑️","Reset Game","danger")+
+  pbtn("pmExit","🚪","Exit","exitb")+
+  '</div></div></div>';
+ tapBtn($("pmResume"),()=>{audio();panelReturn=null;
+   if(inGame){paused=false;ui.innerHTML="";sdkStart()}else startRun()});
+ tapBtn($("pmRestart"),()=>{audio();panelReturn=null;paused=false;startRun()});
+ tapBtn($("pmStore"),()=>{audio();
+   panelReturn=()=>{if(inGame){mode="play";paused=true}showPauseMenu(pauseFrom)};
+   showShop();if(inGame){mode="play";paused=true}});
+ tapBtn($("pmSound"),()=>{audio();showSoundPanel()});
+ tapBtn($("pmGraphics"),()=>{audio();showGraphicsPanel()});
+ tapBtn($("pmRedeem"),()=>{audio();showRedeem(pauseFrom)});
+ tapBtn($("pmReset"),()=>{audio();confirmReset(pauseFrom)});
+ tapBtn($("pmExit"),()=>{audio();confirmExit(pauseFrom)});
 }
-pressBtn("pauseBtn",()=>{firstInput();if(mode==="play"&&!paused)showPause();else if(paused){paused=false;ui.innerHTML="";sdkStart()}else banner("⏸️ Start a game first!")});
-document.addEventListener("visibilitychange",()=>{if(document.hidden){sdkStop();if(mode==="play"&&!paused)showPause()}});
+function showSoundPanel(){
+ ui.innerHTML=pauseHead("🔊 SOUND","Music and sound effects")+
+  '<div class="setline"><span class="pic">🎵</span><label>Music</label><input type="range" id="musicVol" min="0" max="100" value="'+Math.round((S.musicVol??.7)*100)+'"><button class="tgl'+(S.music?"":" off")+'" id="musicTgl">'+(S.music?"ON":"OFF")+'</button></div>'+
+  '<div class="setline"><span class="pic">🔊</span><label>Sound FX</label><input type="range" id="sfxVol" min="0" max="100" value="'+Math.round((S.sfxVol??.8)*100)+'"><button class="tgl'+(S.sound===false?" off":"")+'" id="sfxTgl">'+(S.sound===false?"OFF":"ON")+'</button></div>'+
+  pbtn("soundBack","⬅","Back")+'</div></div></div>';
+ const mv=$("musicVol"),sv=$("sfxVol");
+ mv.addEventListener("input",()=>{S.musicVol=mv.value/100;save()});
+ sv.addEventListener("input",()=>{S.sfxVol=sv.value/100;save();audio();sCoin()});
+ tapBtn($("musicTgl"),()=>{S.music=!S.music;save();if(S.music){audio();startMusic()}else stopMusic();showSoundPanel()});
+ tapBtn($("sfxTgl"),()=>{toggleMute();showSoundPanel()});
+ tapBtn($("soundBack"),()=>{audio();showPauseMenu(pauseFrom)});
+}
+function showGraphicsPanel(){
+ const opts=[["low","🐢","Low","Fastest • flat, no glow"],["medium","⚖️","Medium","Balanced detail"],["high","✨","High","Full detail + glow"],["ultra","👑","Ultra","Max detail + particles"]];
+ ui.innerHTML=pauseHead("🎨 GRAPHICS","Higher looks better, Low runs faster")+
+  opts.map(o=>pbtn("gfx_"+o[0],o[1],o[2],S.graphics===o[0]?"sel":"",S.graphics===o[0]?"✔ ON":o[3])).join("")+
+  pbtn("gfxBack","⬅","Back")+'</div></div></div>';
+ for(const o of opts)tapBtn($("gfx_"+o[0]),()=>{audio();S.graphics=o[0];save();resize();sPower();banner("🎨 Graphics: "+o[2]);showGraphicsPanel()});
+ tapBtn($("gfxBack"),()=>{audio();showPauseMenu(pauseFrom)});
+}
+pressBtn("pauseBtn",()=>{firstInput();if(mode==="play"&&!paused)showPauseMenu("play");else if(paused){paused=false;ui.innerHTML="";sdkStart()}else showPauseMenu("menu")});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){sdkStop();if(mode==="play"&&!paused)showPauseMenu("play")}});
 // ---------- main loop ----------
 let lastT=performance.now(),powerT=6;
 function loop(now){
