@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en"><head><script>window.__pgReady=false;window.__pgInitPromise=(function(){try{if(typeof bridge!=="undefined"&&bridge&&typeof bridge.initialize==="function"){return bridge.initialize().then(function(){window.__pgReady=true;try{bridge.platform.sendMessage("game_ready")}catch(e){}return true}).catch(function(){return false})}}catch(e){}return Promise.resolve(false)})();</script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Hungry Worm Arena</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐍</text></svg>">
@@ -375,7 +375,10 @@ body.bigbtns #pauseBtn,body.bigbtns #muteBtn{width:62px;height:62px;font-size:27
  body.bigbtns .pbtn{width:64px;height:64px;font-size:28px}body.bigbtns #boostBtn{width:82px;height:82px}
 }
 @media(max-width:700px){.passtiers{grid-template-columns:repeat(5,1fr)}.tier{font-size:10px}}
-</style></head><body>
+</style><style>#banner{top:14px!important;bottom:auto!important;left:50%!important;transform:translateX(-50%) scale(.9)!important;font-size:20px!important;padding:12px 26px!important;max-width:94vw;white-space:normal!important;text-align:center;z-index:999!important}
+#banner.show{transform:translateX(-50%) scale(1)!important}
+#fsBtn{display:block;width:min(92%,520px);margin:10px auto 2px;padding:14px;font-size:22px;font-weight:900;color:#fff;background:linear-gradient(180deg,#2196f3,#0b4fa8);border:3px solid rgba(255,255,255,.8);border-radius:16px;cursor:pointer;box-shadow:0 5px 16px rgba(0,0,0,.4)}
+#fsBtn:active{transform:scale(.97)}</style></head><body>
 <canvas id="game"></canvas>
 <div class="hud" id="board"><b>🏆 Top players</b> <span id="arenaCount">🐍 In arena: 55</span><div id="boardRows"></div></div>
 <div class="hud" id="goal"><span id="goalText">🎯 Reach weight 500</span><div id="goalbar"><div id="goalfill"></div></div></div>
@@ -621,12 +624,40 @@ let musicTimer=null,musicStep=0;
 function startMusic(){if(musicTimer||!AC||!S.music)return;const notes=[262,330,392,523,392,330,294,392];
  musicTimer=setInterval(()=>{if(!S.music)return;tone(notes[musicStep++%notes.length],.42,"triangle",.045,null,true)},460)}
 function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null}}
-// ---------- poki ----------
-let poki=null,pokiStarted=false;
-if(location.protocol.startsWith("http")){const sc=document.createElement("script");sc.src="https://game-cdn.poki.com/scripts/v2/poki-sdk.js";sc.onload=()=>{try{poki=window.PokiSDK;if(poki&&poki.init)poki.init().catch(()=>{})}catch(e){}};document.head.appendChild(sc)}
-function sdkStart(){if(poki&&!pokiStarted){try{poki.gameplayStart()}catch(e){}pokiStarted=true}}
-function sdkStop(){if(poki&&pokiStarted){try{poki.gameplayStop()}catch(e){}pokiStarted=false}}
-function rewarded(cb){audio();if(poki&&poki.rewardedBreak){sdkStop();try{poki.rewardedBreak().then(ok=>{if(ok)cb()}).catch(()=>cb())}catch(e){cb()}}else cb()}
+
+// ---------- Playgama Bridge ----------
+let pgReady=false,pgPendingReward=null,pgRewardGranted=false,pgAdSaved=null,pgLastInterstitial=Date.now(),pgInterstitialCb=null,pgAdTimer=null;
+function pgBridge(){return (typeof bridge!=="undefined"&&bridge)?bridge:null}
+function pgPauseForAd(){if(pgAdSaved)return;pgAdSaved={paused:(typeof paused!=="undefined"?paused:false),gain:(master?master.gain.value:null)};try{if(typeof paused!=="undefined"&&mode==="play")paused=true}catch(e){}try{stopMusic()}catch(e){}if(master)master.gain.value=0}
+function pgRestoreAfterAd(){if(!pgAdSaved)return;const s=pgAdSaved;pgAdSaved=null;try{if(typeof paused!=="undefined")paused=s.paused}catch(e){}if(master&&s.gain!==null)master.gain.value=s.gain;try{if(mode==="play"&&!paused)startMusic()}catch(e){}}
+function pgInit(){const b=pgBridge();if(!b)return;
+ const initP=(window.__pgInitPromise&&typeof window.__pgInitPromise.then==="function")?window.__pgInitPromise:((typeof b.initialize==="function")?b.initialize():Promise.resolve(false));
+ try{Promise.resolve(initP).then(()=>{pgReady=true;window.__pgReady=true;
+  try{if(b.advertisement&&b.advertisement.on)b.advertisement.on(b.EVENT_NAME?b.EVENT_NAME.REWARDED_STATE_CHANGED:"rewarded_state_changed",st=>{
+   if(st==="opened"){pgPauseForAd()}
+   else if(st==="rewarded"){if(pgPendingReward&&!pgRewardGranted){pgRewardGranted=true;const cb=pgPendingReward;pgPendingReward=null;cb()}}
+   else if(st==="closed"||st==="failed"){clearTimeout(pgAdTimer);pgRestoreAfterAd();if(pgPendingReward){pgPendingReward=null;banner("📺 Ad not completed — no reward")}}
+  })}catch(e){}
+  try{if(b.advertisement&&b.advertisement.on)b.advertisement.on(b.EVENT_NAME?b.EVENT_NAME.INTERSTITIAL_STATE_CHANGED:"interstitial_state_changed",st=>{
+   if(st==="opened"){pgPauseForAd()}
+   else if(st==="closed"||st==="failed"){clearTimeout(pgAdTimer);pgLastInterstitial=Date.now();pgRestoreAfterAd();if(pgInterstitialCb){const cb=pgInterstitialCb;pgInterstitialCb=null;cb()}}
+  })}catch(e){}
+ }).catch(()=>{})}catch(e){}}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",pgInit);else pgInit();
+function sdkStart(){const b=pgBridge();if(b&&pgReady){try{b.platform.sendMessage("gameplay_started")}catch(e){}}}
+function sdkStop(){const b=pgBridge();if(b&&pgReady){try{b.platform.sendMessage("gameplay_stopped")}catch(e){}}}
+function rewarded(cb){audio();const b=pgBridge();
+ if(!b||!pgReady||!b.advertisement||b.advertisement.isRewardedSupported===false){cb();return} // local test fallback
+ pgPendingReward=cb;pgRewardGranted=false;pgPauseForAd();
+ clearTimeout(pgAdTimer);pgAdTimer=setTimeout(()=>{if(pgPendingReward){pgPendingReward=null;pgRestoreAfterAd();banner("📺 Ad not available, try again")}},20000);
+ try{b.advertisement.showRewarded("reward")}catch(e){clearTimeout(pgAdTimer);pgPendingReward=null;pgRestoreAfterAd();banner("📺 Ad not available, try again")}}
+function pgInterstitial(cb){const b=pgBridge();const now=Date.now();
+ if(!b||!pgReady||!b.advertisement||b.advertisement.isInterstitialSupported===false||now-pgLastInterstitial<90000||(S.games||0)<1){cb();return}
+ pgInterstitialCb=cb;pgPauseForAd();
+ clearTimeout(pgAdTimer);pgAdTimer=setTimeout(()=>{if(pgInterstitialCb){const c=pgInterstitialCb;pgInterstitialCb=null;pgRestoreAfterAd();c()}},4000);
+ try{b.advertisement.showInterstitial("break")}catch(e){clearTimeout(pgAdTimer);pgInterstitialCb=null;pgRestoreAfterAd();cb()}}
+function goFullscreen(){try{const el=document.documentElement;if(el.requestFullscreen&&!document.fullscreenElement){const p=el.requestFullscreen();if(p&&p.catch)p.catch(()=>{})}}catch(e){}
+ try{if(screen.orientation&&screen.orientation.lock){const p=screen.orientation.lock("landscape");if(p&&p.catch)p.catch(()=>{})}}catch(e){}}
 // ---------- state ----------
 const cv=$("game"),ctx=cv.getContext("2d");
 const GFX={low:0,medium:1,high:2,ultra:3};const gfxLevel=()=>GFX[S.graphics]??2;
@@ -901,7 +932,7 @@ function buildFoodGrid(){foodGrid=new Map();for(const f of foods){const k=Math.f
  let arr=foodGrid.get(k);if(!arr){arr=[];foodGrid.set(k,arr)}arr.push(f)}}
 function eatFood(w,dt){
  const h=w.pts[0],r=radiusOf(w.mass);
- let magnetR=r+46;
+ let magnetR=Math.min(340,r*3+60+Math.sqrt(w.mass)*1.2);
  if(w.fx.magnet>0)magnetR+=230;
  if(w.isPlayer)magnetR+=S.skills.magnet*55+(skinBonus('magnet')?90:0);
  const nearby=[];
@@ -911,7 +942,7 @@ function eatFood(w,dt){
  for(const f of nearby){const dx=h.x-f.x,dy=h.y-f.y;
   if(Math.abs(dx)>magnetR+40||Math.abs(dy)>magnetR+40)continue;
   const d=Math.hypot(dx,dy);
-  if(d<magnetR&&d>r*.7){f.x+=dx/d*620*dt;f.y+=dy/d*620*dt}
+  if(d<magnetR&&d>r*.7){const pull=(520+(1-d/magnetR)*760)*dt;f.x+=dx/d*pull;f.y+=dy/d*pull}
   if(d<r+f.s*.42){
    {const fi=foods.indexOf(f);if(fi>=0)foods.splice(fi,1)}
    let gain=f.v*(w.fx.x5>0?5:1);
@@ -1353,6 +1384,7 @@ function showMenu(){
  '<canvas id="prev" width="520" height="150" style="max-width:92%"></canvas>'+
  '<div class="modes">'+modes.map(m=>'<div class="mode'+(S.mode===m[0]?" sel":"")+'" data-mode="'+m[0]+'"><div class="ic">'+m[1]+'</div>'+m[2]+'<small>'+m[3]+'</small></div>').join("")+'</div>'+
  '<button class="bigbtn" id="playBtn">▶ PLAY</button>'+
+ '<button id="fsBtn">⛶ FULL SCREEN</button>'+
  '<div class="menugrid">'+
  '<button class="sbtn" id="wardBtn"><span class="ic">👕</span>Skins<span class="dot"></span></button>'+
  '<button class="sbtn" id="skillBtn"><span class="ic">⚡</span>Skills</button>'+
@@ -1375,7 +1407,8 @@ function showMenu(){
  '</div>'+
  '</div></div>';
  document.querySelectorAll(".mode").forEach(el=>el.onclick=()=>{audio();S.mode=el.dataset.mode;save();showMenu()});
- $("playBtn").onclick=()=>{audio();eventRun=false;startRun()};
+ $("playBtn").onclick=()=>{audio();goFullscreen();eventRun=false;pgInterstitial(()=>startRun())};
+ $("fsBtn").onclick=()=>{audio();goFullscreen()};
  $("wardBtn").onclick=showWardrobe;$("skillBtn").onclick=showSkills;$("dailyBtn").onclick=showDaily;
  $("missionBtn").onclick=showMissions;$("wheelBtn").onclick=showWheel;$("workBtn").onclick=showWorkshop;
  $("profileBtn").onclick=showProfile;$("shopBtn").onclick=showShop;
@@ -1727,7 +1760,7 @@ function endRun(won){
  '<div class="sub">🐷 Piggy: '+Math.floor(S.piggy)+'/1500'+(S.piggy>=750?" — open it in Shop!":"")+'</div>'+
  '<div class="rowbtns"><button class="sbtn" id="menuBtn">🏠 Menu</button><button class="sbtn" id="wardBtn2">👕 Wardrobe</button></div>'+
  '</div></div>';
- tapBtn($("againBtn"),()=>{audio();startRun()});
+ tapBtn($("againBtn"),()=>{audio();pgInterstitial(()=>startRun())});
  tapBtn($("menuBtn"),()=>{audio();eventRun=false;resetArena(false);showMenu()});
  $("wardBtn2").onclick=()=>{audio();showWardrobe()};
  const db=$("doubleBtn");if(db)db.onclick=()=>adReward(()=>{runDoubled=true;S.coins+=runCoins;S.earned+=runCoins;save();sCoin();banner("🎬 Doubled +"+runCoins+" 🪙");endRun(won)});
